@@ -1,8 +1,6 @@
 package edu.mipt;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Student info.
@@ -10,7 +8,8 @@ import java.util.Objects;
 public class Student<T> {
     private String name;
     private List<T> grades;
-    private Condition<T> condition;
+    private final Condition<T> condition;
+    private final History history;
 
     /**
      * Constructs a Student object.
@@ -21,6 +20,7 @@ public class Student<T> {
     public Student(String name, List<T> grades, Condition<T> condition) {
         this.name = name;
         this.condition = condition;
+        this.history = new History();
 
         for (T grade: grades) {
             checkGrade(grade);
@@ -42,16 +42,29 @@ public class Student<T> {
     }
 
     public void setName(String name) {
+        String oldName = this.name;
         this.name = name;
+
+        history.add(()->this.name = oldName);
     }
 
     public void addGrade(T grade) {
         checkGrade(grade);
         grades.add(grade);
+
+        int index = grades.size() - 1;
+        history.add(()->grades.remove(index));
     }
 
     public void removeGrade(T grade) {
-        grades.remove(grade);
+        int index = grades.indexOf(grade);
+        if (index < 0) {
+            return;
+        }
+
+        grades.remove(index);
+
+        history.add(()->grades.add(index, grade));
     }
 
     public List<T> getGrades() {
@@ -87,5 +100,9 @@ public class Student<T> {
         if (!condition.isCorrect(grade)) {
             throw new IllegalArgumentException("Grade " + grade + " is incorrect");
         }
+    }
+
+    public void undo() {
+        history.undo();
     }
 }
