@@ -10,6 +10,7 @@ public class Main {
     public static void main() {
         testPart1();
         testPart2();
+        testPart3();
     }
 
     private static void testPart1() {
@@ -126,5 +127,77 @@ public class Main {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    private static void testPart3() {
+        testStudentCommandSetName();
+        testStudentCommandAddGrade();
+        testStudentCommandRemoveGrade();
+        testStudentMultipleUndo();
+    }
+
+    private static void testStudentCommandSetName() {
+        Student<Integer> student = new Student<>("Alex");
+        System.out.println(student);
+
+        student.setName("Ivan");
+        student.setName("Petr");
+        System.out.println(student);
+
+        student.undo();
+        System.out.println(student);
+
+        student.undo();
+        System.out.println(student);
+    }
+
+    private static void testStudentCommandAddGrade() {
+        Student<Integer> student = new Student<>("Alex");
+
+        student.addGrade(1);
+        student.addGrade(2);
+        student.addGrade(1);
+        System.out.println(student);
+
+        student.undo();
+        System.out.println(student);
+
+        student.addGrade(3);
+        System.out.println(student);
+    }
+
+    private static void testStudentCommandRemoveGrade() {
+        Student<Integer> student = new Student<>("Alex");
+
+        student.addGrade(1);
+        student.addGrade(2);
+        student.addGrade(1);
+        System.out.println(student);
+
+        student.removeGrade(1);
+        System.out.println(student);
+
+        student.undo();
+        System.out.println(student);
+    }
+
+    private static void testStudentMultipleUndo() {
+        Student<Integer> student = new Student<>("Alex");
+
+        student.addGrade(1);
+        student.addGrade(2);
+        student.addGrade(3);
+        student.addGrade(4);
+        System.out.println(student);
+
+        student.undo();
+        student.undo();
+        student.undo();
+        System.out.println(student);
+
+        student.undo();
+        student.undo();
+        student.undo();
+        System.out.println(student);
     }
 }
